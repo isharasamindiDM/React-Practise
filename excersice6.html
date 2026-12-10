@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>EXCERSICE 6</title>
+        <style>
+
+            .input{
+                padding:10px 20px;
+                border-radius: 5px;
+                margin-top: 5px;
+            }
+
+            .button{
+                padding:10px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                border: none;
+                margin-top: 15px;
+                background-color: rgb(0,123,255);
+                color: white;
+                margin-top: 10px;
+                margin-right: 5px;
+            
+            }
+
+            .hide {
+                margin-left: 20px;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class='js-container'>
+            <script src="https://unpkg.com/supersimpledev/react.js"></script>
+            <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+            <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+            <script type = "text/babel">
+
+                function App (){
+
+                    const[showPassword, setShowPassword]=React.useState(false);
+
+                    function togglePassword (){
+                        setShowPassword(!showPassword)
+                    }
+
+                    return(
+                        <>
+                            <h1>Hello, Welcome to my web site</h1>
+                            <div>
+                                <input
+                                    className='input'
+                                    placeholder="email"
+                                />
+                            </div>
+
+                            <div>
+                                <input
+                                    className='input'
+                                    placeholder="password"
+                                    type={showPassword ? 'text' : 'password'}
+                                />
+                                <button 
+                                    className="hide"
+                                    onClick={togglePassword}
+                                >{showPassword ? 'Show' : 'Hide'}
+                                </button>
+                                
+
+                            </div>
+
+                            <button className='button'>LOGIN</button>
+                            <button className='button'>SIGNUP</button>
+
+                        </>
+                    )
+                }
+
+                const container = document.querySelector('.js-container');
+                ReactDOM.createRoot(container).render(<App/>);
+            
+            </script>
+        </div>
+    </body>
+</html>

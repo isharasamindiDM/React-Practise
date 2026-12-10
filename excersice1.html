@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>EXCERSICE 1</title>
+  </head>
+  <body>
+    <div class="js-container"></div> <!--give react to keep thing isolated and organised-->
+    
+    </script>
+
+    <!--add current date-->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!--load the react external library-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library-->
+    <script type="text/babel">
+        
+    function ProductDetails ({name, price, discount, image}) {
+        return(
+        <>
+<img src = {image} width="50"/>
+          <p>{name}</p>
+          
+          {
+            //{!discount && (<p>Price = ${price}</p>)} 
+            // {discount && (<p><del>Price = ${price}</del></p>)} 
+            //{discount && (<p>Discount Price = ${discount}</p>)} 
+          }
+          
+         {
+            //Another solution is combine the 2 <p> above using a Fragment:
+              // {discountPrice && (
+              //   <>
+              //     <p><del>Price: ${price}</del></p>
+              //     <p>Discount price: ${discountPrice}</p>
+              //   </>
+              // )}
+         } 
+        {discount ? (
+            <>
+<p><del>Price = ${price}</del></p>
+<p>Discount Price = ${discount}</p>
+</>
+        ) : (<p>Price = ${price}</p>)
+    }
+         
+
+          
+          <button>Add to cart</button>
+        </>
+      );
+      
+    }
+    
+    function App () {
+      return(
+        <>
+          <ProductDetails
+            name ="cotton stock"
+            price = "67"
+            discount = "47"
+            image = "robot.png"
+        />
+
+        <ProductDetails
+            name ="tennis ball"
+            price = "80.64"
+            image = "user.png"
+        />
+
+        <ProductDetails
+            name ="badmintob"
+            price = "34.20"
+            image = "robot.png"
+        />
+        </>
+      );
+      
+    }
+        
+
+        //sets up and uses react
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+      
+
+    </script>
+  </body>
+</html>
