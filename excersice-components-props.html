@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>EXCERSICE COMPONENT & PROPS</title>
+  </head>
+  <body>
+    <div class="js-container"></div> <!--give react to keep thing isolated and organised-->
+    
+    </script>
+
+    <!--add current date-->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!--load the react external library-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library-->
+    <script type="text/babel">
+        
+    function App() {
+      return (
+        <>
+          <LoginForm />
+        </>
+      );
+    }
+
+    function LoginForm() {
+      return (
+        <>
+          <p>Hello, welcome to my web site</p>
+          <div>
+            <input placeholder="Email" />
+            <input placeholder="Password" type="password" />
+          </div>
+          <button>Login</button>
+          <button>Sign up</button>
+        </>
+      );
+    }
+
+        
+
+        //sets up and uses react
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+      
+
+    </script>
+  </body>
+</html>

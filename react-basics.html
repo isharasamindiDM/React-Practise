@@ -15,40 +15,70 @@
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
 
-    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library-->
-    <script type="text/babel">
-        
-        const shippingcost = 5;
-        const time = <p>current time {dayjs().format('HH:mm:ss')}</p>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library  JSX translate to normal JS-->
+    <script type="text/babel">  
+      
+      /*const button = <button>hello</button>
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(button);*/
 
-        const productCost = 10 + (8 * 2 );
-        console.log (`Rs${productCost}`); 
 
-        console.log (dayjs().format('MMMM D')); 
-        
-        const div = (
-            <div>
-                <p>shipping cost: ${shippingcost}</p>
-                <p>product cost: ${productCost}</p>
-                <p>Total cost : ${productCost+shippingcost}</p>
-                <button>place your order</button>
-                <p>Today is {dayjs().format('MMMM D')}</p>
-                
-            </div>
-        );
 
-        //sets up and uses react
-        const container = document.querySelector('.js-container');
+      /*const paragraph = <p>hello world</p>
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(paragraph);*/
+
+
+
+      /*const div = (
+        <div>
+          <p>hello world {8 - 2}</p>
+          <button>click me</button>
+        </div>
+      );
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(div);*/
+
+
+      
+      /*const shippingcost = 5; 
+      const productCost = 10 + (8 * 2);
+      const totalCost = productCost + shippingcost;
+
+      const date = dayjs().format('MMMM D');
+      const time = dayjs().format('HH:mm:ss');
+
+      const div = (
+        <div>
+          <p>Shipping cost: ${shippingcost}</p>
+          <p>Product cost: ${productCost}</p>
+          <p>Total cost: ${totalCost}</p>
+          <button>Place your order</button>
+          <p>Today is {date}</p>
+          <p>Current time: {time}</p>
+
+        </div>
+      );
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(div);
+      */
+
+
+
+
+      //first paragraph displays the time immediately.
+      const paragraph = <p>Current time: {dayjs().format('HH:mm:ss')}</p>
+
+      const container = document.querySelector('.js-container');
       const root = ReactDOM.createRoot(container);
-     // const container = document.querySelector('.js-container');
-    //  ReactDOM.createRoot(container).render(div);
-      root.render(time);
-
+      root.render(paragraph);
+      
       setInterval(() => {
-        const time = <p>Current time: {dayjs().format('HH:mm:ss')}</p>;
-        root.render(time);
+        const paragraph = <p>Current time: {dayjs().format('HH:mm:ss')}</p>; //The second paragraph is created repeatedly to get the latest time.
+        root.render(paragraph);
       }, 1000);
-
+      
 
     </script>
   </body>
