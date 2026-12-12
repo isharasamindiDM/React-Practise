@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chat Bot</title>
+    <style>
+      body{
+        font-family: Arial, Helvetica, sans-serif;
+        margin-top: 0px;
+        margin-bottom: 0px;
+      }
+
+      button{
+        background-color: rgb(25, 135, 84);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-left: 10px;
+      }
+
+      input{
+        padding: 10px 20px;
+        font-size: 15px;
+        border-radius: 10px;
+        border: 2px solid rgb(106, 106, 106);
+
+        flex-grow: 1; /*makes the input field take up all available space in the container*/
+      }
+
+      .chat-input-container{
+        display: flex;
+        margin-bottom: 20px;
+      }
+
+      .app-container{
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chat-message-user{
+        display: flex;
+        justify-content: end;
+        align-items: start;
+      }
+
+      .chat-message-robot{
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        margin-bottom: 15px;
+      }
+
+      .chat-message-text{
+        background-color: rgb(238, 238, 238);
+        padding: 15px 20px;
+        border-radius: 10px;
+        max-width: 300px;
+        margin-top: 0;
+        margin-bottom: 0;
+        margin-right: 10px;
+        margin-left: 10px;
+      }
+
+      .chat-message-profile{
+        width: 50px;
+      }
+
+      .chat-messages-container{
+        flex-grow: 1; /*makes the chat messages container take up all available space in the app container*/
+        margin-top: 20px;
+        overflow-y: scroll; /*adds a vertical scrollbar when the content overflows the container*/
+        scrollbar-width: none;
+        padding: 10px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div> <!--give react to keep thing isolated and organised-->
+    
+    <!--add current date-->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!--load the react external library-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library-->
+    <script type="text/babel">
+
+    function ChatInput({ chatMessages, setChatMessages }) {
+      const [inputText, setInputText] = React.useState(''); //initialize the state with an empty array because of the input field is empty at the beginning. The state will be updated when the user types something in the input field.
+      const [isLoading, setIsLoading] = React.useState(false); //initialize the state with false because the chatbot is not loading at the beginning. The state will be updated when the user sends a message to the chatbot.
+
+      function saveInputText(event) {
+        setInputText(event.target.value);
+      }
+
+      async function sendMessage() {
+
+        if(isLoading || inputText === ''){ //if the chatbot is loading or the input field is empty, do nothing.
+          return;
+        }
+
+        setIsLoading(true); //set the loading state to true when the user sends a message to the chatbot.
+
+        // We can put this at the top of the function or
+        // after the first setChatMessages(). Both work.
+        setInputText('');
+
+        const newChatMessages = [
+          ...chatMessages, //copies all existing messages into a new array.
+          { 
+            message: inputText, 
+            sender: "user", 
+            id: crypto.randomUUID() 
+          }
+        ];
+
+        setChatMessages([
+          ...newChatMessages,   //update the state with the new array of chat messages.
+          {
+            message: 'Loading...',
+            sender: "robot",
+            id: crypto.randomUUID()
+          }
+        ]); 
+
+        const response = await Chatbot.getResponseAsync(inputText); // Get the response from the chatbot external library.
+        setChatMessages([
+          ...newChatMessages, 
+          {
+            message: response,
+            sender: "robot",
+            id: crypto.randomUUID()
+          }
+        ]);
+
+        setIsLoading(false); //set the loading state to false when the chatbot has finished loading.
+
+      } 
+
+      return (
+        <div class="chat-input-container">
+          <input 
+            placeholder="Send a message to chatbot"
+            onChange={saveInputText}
+            onKeyDown={((event)=>{
+              if(event.key === "Enter"){
+                sendMessage();
+              } else if (event.key === "Escape"){
+                setInputText('');
+              }
+            })}
+            value={inputText}
+          />
+          <button onClick={sendMessage}>
+            Send
+          </button>
+        </div>
+      );
+    }
+
+    function ChatMessage({message, sender}) {
+      //const message = props.message;
+      //const sender = props.sender;
+
+      //const {message, sender} = props;
+
+      //use if outside of jsx
+      /*if(sender === "robot"){
+        return(
+          <div>
+            <img src="robot.png" width="50" height="50" />
+            {message}
+          </div>
+        );
+      }
+
+        return(
+          <div>
+            {message}
+            <img src="user.png" width="50" height="50" />
+          </div>
+        );
+      }*/
+    
+
+      //use if onside of jsx
+      return(
+        <div class={
+          sender === 'user' 
+          ? 'chat-message-user' 
+          : 'chat-message-robot'
+         }>
+          {sender === "robot" && (
+            <img src="robot.png" class="chat-message-profile" />
+          )}
+          <div class="chat-message-text">
+            {message}
+          </div>
+          {sender === "user" && (
+            <img src="user.png" class="chat-message-profile"/>
+          )}
+        </div>
+      );
+    }
+
+
+    function ChatMessages( {chatMessages} ) {
+
+      const chatMessagesRef = React.useRef(null); // Create a ref to the chat messages container
+
+      React.useEffect(() => {  //use effect run some codes after the component is created or updated
+        const containerElem = chatMessagesRef.current;   
+        if(containerElem){
+          containerElem.scrollTop = containerElem.scrollHeight; //scroll to the bottom of the chat messages container when the component is created or updated.
+        }
+      }, [chatMessages]); //run the effect when the chatMessages state changes. this array is dependency array. if the array is empty, the effect will run only once when the component is created. if the array has a value, the effect will run every time the value changes.
+
+      return(
+        <div class="chat-messages-container" ref={chatMessagesRef}>
+          {/*
+            chatMessages.map((chatMessage) => {
+              return(
+                <ChatMessage 
+                  message = {chatMessage.message}
+                  sender = {chatMessage.sender}
+                  key = {chatMessage.id}
+                />      
+              );
+            })
+          */}
+          {/*
+            chatMessages.map((chatMessage) => {
+              return(
+                <ChatMessage 
+                  message = {chatMessage.message}
+                  sender = {chatMessage.sender}
+                  key = {chatMessage.id}
+                />      
+              );
+            })
+          */}
+          {chatMessages.map((chatMessage) => {
+            return(
+              <ChatMessage 
+                message = {chatMessage.message}
+                sender = {chatMessage.sender}
+                key = {chatMessage.id}
+              />      
+            );
+          })}
+        </div>
+      );
+    }
+
+    function App(){
+      //useState return an array with 2 values, the first value is the current state value, and the second value is a function that allows us to update the state value.
+      const [chatMessages, setChatMessages] = React.useState([{  //useState is a hook that allows us to use state in a functional component
+        message: "hello chatgpt",
+        sender: "user",
+        id: "id1"
+      }, {
+        message: "Hello! How can I help you?",
+        sender: "robot",
+        id: "id2"
+      }, {
+        message: "can you get me todays date?",
+        sender: "user",
+        id: "id3"
+      }, {
+        message: "Today is December 11",
+        sender: "robot",
+        id: "id4"
+      }]);
+      //const chatMessages = array[0];
+      //const setChatMessages = array[1];
+      //const [chatMessages, setChatMessages] = array; //destructuring the array into 2 variables
+
+      return(
+        <div class="app-container">
+          <ChatMessages 
+            chatMessages = {chatMessages} 
+          />
+          <ChatInput 
+            chatMessages = {chatMessages}
+            setChatMessages = {setChatMessages}
+          />
+        </div>
+      );
+    }
+      
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+  </body>
+</html>

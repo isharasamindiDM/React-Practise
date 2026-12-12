@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>E - COMMERCE</title>
+  </head>
+  <body>
+    <div class="js-container"></div> <!--give react to keep thing isolated and organised-->
+    
+
+    <!--add current date-->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!--load the react external library-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library-->
+    <script type="text/babel">
+    
+    function ProductDetails({product, price, discountPrice, imageSrc}){
+      return(
+        <>
+        {/*
+          <p>{product}</p>
+          {product === "Cotton socks" && (
+            <del>Price :{price}</del>
+          )}
+          {!discountPrice && (
+            <p>Price :{price}</p>
+          )}
+          {product === "Cotton socks" && (
+            <p>Discount Price :{discountPrice}</p>
+          )}
+          <button>Add to cart</button>*/}
+
+        {/*use ternary operator*/}
+        <p>{product}</p>
+        <img src={imageSrc} width="50"/>
+        {discountPrice ? (
+          <>
+            <p><del>Price :{price}</del></p>
+            <p>Discount Price :{discountPrice}</p>
+          </> 
+        ) : (
+          <p>Price :{price}</p>
+        )}
+        <button>Add to cart</button>
+        </>
+      );
+    }
+
+    function App() {
+      return (
+        <>
+          <ProductDetails 
+            product="Cotton socks" 
+            imageSrc="cotton-socks.png"
+            price="$10.90" 
+            discountPrice = "$5.45"
+          />
+          <ProductDetails 
+            product="Tennis balls" 
+            imageSrc="tennis-balls.png"
+            price="$6.00" 
+          />
+          <ProductDetails 
+            product="Plain T-Shirts" 
+            imageSrc="shirt.jpg"
+            price="$7.99" 
+          />
+        </>
+      );
+    }    
+
+    //sets up and uses react
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+      
+
+    </script>
+  </body>
+</html>
