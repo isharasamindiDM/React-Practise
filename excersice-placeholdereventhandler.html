@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>EXCERSICE 3</title>
+  </head>
+  <body>
+    <div class="js-container"></div> <!--give react to keep thing isolated and organised-->
+    
+
+    <!--add current date-->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!--load the react external library-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library-->
+    <script type="text/babel">
+
+    function App() {
+        const [inputText, setInputText] = React.useState('');
+        function saveInput(event){
+            setInputText(event.target.value);
+        } 
+        function resetButton(){
+            setInputText('');
+        }
+        function exampleButton(){
+            setInputText('ishara');
+        }
+        return (
+            <>
+                <input 
+                    placeholder="Type a name here" 
+                    onChange={saveInput}
+                    value={inputText}
+                />
+                <button onClick={resetButton}>
+                    Reset
+                </button>
+                <button onClick={exampleButton}>
+                    Example
+                </button>
+                <p>Hello {inputText}</p>
+            </>
+        );
+    }
+        
+
+        //sets up and uses react
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+      
+
+    </script>
+  </body>
+</html>

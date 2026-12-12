@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>EXCERSICE - STATE & EVENT HANDLER</title>
+  </head>
+  <body>
+    <div class="js-container"></div> <!--give react to keep thing isolated and organised-->
+    
+    </script>
+
+    <!--add current date-->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!--load the react external library-->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script> <!--external library-->
+    <script type="text/babel">
+
+    function Counter({count, setCount}) {
+
+      function clickButton(){
+        console.log('clicked');
+        setCount(count + 1); //update the state with the new array of chat messages.
+      }
+
+      return (
+        <>
+          <button onClick={clickButton}>
+            {count === 1 ? `Clicked 1 time` : `Clicked ${count} times`}
+          </button>
+        </>
+      );
+    }
+        
+    function App() {
+      const [count, setCount] = React.useState(0); //lift the state up to the parent component so that both Counter components can share the same state
+      function resetButton() {
+        setCount(0);
+      }
+      
+      return (
+        <>
+          <Counter
+            count={count}
+            setCount={setCount}
+          />
+          <Counter
+            count={count}
+            setCount={setCount}
+          />
+          <button onClick={resetButton}>
+            Reset
+          </button>
+        </>
+      );
+    }
+        
+    
+  
+        
+
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+      
+
+    </script>
+  </body>
+</html>
