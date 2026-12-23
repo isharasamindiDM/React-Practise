@@ -80,6 +80,15 @@
         padding: 10px;
       }
 
+       .welcome-message {
+        color: rgb(120, 120, 120);
+        text-align: center;
+      }
+
+      .loading-img{
+        height: 40px;  
+        margin: -15px;
+      }
     </style>
   </head>
   <body>
@@ -128,7 +137,7 @@
         setChatMessages([
           ...newChatMessages,   //update the state with the new array of chat messages.
           {
-            message: 'Loading...',
+            message: <img src="loading-spinner.gif" className="loading-img" />, //show a loading gif while the chatbot is loading.
             sender: "robot",
             id: crypto.randomUUID()
           }
@@ -149,7 +158,7 @@
       } 
 
       return (
-        <div class="chat-input-container">
+        <div className="chat-input-container">
           <input 
             placeholder="Send a message to chatbot"
             onChange={saveInputText}
@@ -196,38 +205,53 @@
 
       //use if onside of jsx
       return(
-        <div class={
+        <div className={
           sender === 'user' 
           ? 'chat-message-user' 
           : 'chat-message-robot'
          }>
           {sender === "robot" && (
-            <img src="robot.png" class="chat-message-profile" />
+            <img src="robot.png" className="chat-message-profile" />
           )}
-          <div class="chat-message-text">
+          <div className="chat-message-text">
             {message}
           </div>
           {sender === "user" && (
-            <img src="user.png" class="chat-message-profile"/>
+            <img src="user.png" className="chat-message-profile"/>
           )}
         </div>
       );
     }
 
 
-    function ChatMessages( {chatMessages} ) {
+    //function ChatMessages( {chatMessages} ) {
 
-      const chatMessagesRef = React.useRef(null); // Create a ref to the chat messages container
+      //const chatMessagesRef = React.useRef(null); // Create a ref to the chat messages container
 
-      React.useEffect(() => {  //use effect run some codes after the component is created or updated
-        const containerElem = chatMessagesRef.current;   
-        if(containerElem){
-          containerElem.scrollTop = containerElem.scrollHeight; //scroll to the bottom of the chat messages container when the component is created or updated.
-        }
-      }, [chatMessages]); //run the effect when the chatMessages state changes. this array is dependency array. if the array is empty, the effect will run only once when the component is created. if the array has a value, the effect will run every time the value changes.
+      // To use a function as a hook, the function name must
+      // start with "use".
+      function useAutoScroll(dependencies) {
+        // It's highly recommend to rename this to something
+        // more generic like containerRef. This will make the
+        // code make more sense if we ever reuse this code in
+        // other components.
+        const containerRef = React.useRef(null);
+        React.useEffect(() => {  //use effect run some codes after the component is created or updated
+          //const containerElem = chatMessagesRef.current;  
+          const containerElem = containerRef.current; 
+          if(containerElem){
+            containerElem.scrollTop = containerElem.scrollHeight; //scroll to the bottom of the chat messages container when the component is created or updated.
+          }
+        //}, [chatMessages]); //run the effect when the chatMessages state changes. this array is dependency array. if the array is empty, the effect will run only once when the component is created. if the array has a value, the effect will run every time the value changes.
+        }, dependencies); //run the effect when the dependencies change. this array is dependency array. if the array is empty, the effect will run only once when the component is created. if the array has a value, the effect will run every time the value changes.
 
+        return containerRef;
+      }
+    function ChatMessages({ chatMessages }) {
+      const chatMessagesRef = useAutoScroll([chatMessages]);
+      
       return(
-        <div class="chat-messages-container" ref={chatMessagesRef}>
+        <div className="chat-messages-container" ref={chatMessagesRef}>
           {/*
             chatMessages.map((chatMessage) => {
               return(
@@ -265,7 +289,7 @@
 
     function App(){
       //useState return an array with 2 values, the first value is the current state value, and the second value is a function that allows us to update the state value.
-      const [chatMessages, setChatMessages] = React.useState([{  //useState is a hook that allows us to use state in a functional component
+      /*const [chatMessages, setChatMessages] = React.useState([{  //useState is a hook that allows us to use state in a functional component
         message: "hello chatgpt",
         sender: "user",
         id: "id1"
@@ -281,13 +305,19 @@
         message: "Today is December 11",
         sender: "robot",
         id: "id4"
-      }]);
+      }]);*/
+      const [chatMessages, setChatMessages] = React.useState([]); //initialize the state with an empty array because there are no chat messages at the beginning. The state will be updated when the user sends a message to the chatbot.
       //const chatMessages = array[0];
       //const setChatMessages = array[1];
       //const [chatMessages, setChatMessages] = array; //destructuring the array into 2 variables
 
       return(
-        <div class="app-container">
+        <div className="app-container">
+          {chatMessages.length === 0 && (
+            <p className="welcome-message">
+              Welcome to the chatbot project! Send a message using the textbox below.
+            </p>
+          )}
           <ChatMessages 
             chatMessages = {chatMessages} 
           />
